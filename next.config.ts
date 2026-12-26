@@ -34,12 +34,15 @@ const CONNECT_SRC_GESTIONALE =
 // ancora confermato — restringere quando anche PROD sarà testato davvero.
 const PUBLIC_SITE_CSP = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${SCRIPT_SRC_EVAL} https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com https://*.nexi.it https://*.nexigroup.com`,
+  `script-src 'self' 'unsafe-inline'${SCRIPT_SRC_EVAL} https://www.googletagmanager.com https://www.google-analytics.com https://js.stripe.com https://*.js.stripe.com https://*.nexi.it https://*.nexigroup.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://cdn.sanity.io https://www.google-analytics.com https://www.googletagmanager.com https://*.nexi.it https://*.nexigroup.com",
   "font-src 'self' data:",
   `connect-src 'self' https://*.sanity.io https://www.google-analytics.com https://www.googletagmanager.com https://api.stripe.com https://*.nexi.it https://*.nexigroup.com${CONNECT_SRC_GESTIONALE}`,
-  "frame-src https://www.google.com https://js.stripe.com https://*.nexi.it https://*.nexigroup.com",
+  // hooks.stripe.com: pagina di verifica 3D Secure (SCA) delle carte — senza
+  // questa voce la sfida si apre vuota e il pagamento con carta italiana
+  // non si completa (aggiunta 26/12/2026, vedi docs.stripe.com/security/guide).
+  "frame-src https://www.google.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://*.nexi.it https://*.nexigroup.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",
